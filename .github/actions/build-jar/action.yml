@@ -1,24 +1,30 @@
 name: "Build jar file"
 description: "Builds an executable jar file of the project"
+
+inputs:
+  github-token:
+    description: "GitHub token for Maven registry access"
+    required: true
+
 runs:
   using: "composite"
   steps:
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: '21'
-          cache: maven
-          server-id: github # must match the repository id in pom.xml
-          server-username: GITHUB_ACTOR # name of the env variable with the username
-          server-password: GITHUB_TOKEN # name of the env variable with the token
-      - name: Build
-        run: mvn -B -ntp package
-        shell: bash
-        env:
-          GITHUB_ACTOR: ${{ github.actor }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Store jar file name as environment variable
-        shell: bash
-        run: |-
-          jar_file=$(ls target/*.jar | grep -v '/original-')
-          echo "ARTIFACT_FILE=$(basename "$jar_file")" >> "$GITHUB_ENV"
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: '21'
+        cache: maven
+        server-id: github
+        server-username: GITHUB_ACTOR
+        server-password: GITHUB_TOKEN
+    - name: Build
+      run: mvn -B -ntp package
+      shell: bash
+      env:
+        GITHUB_ACTOR: ${{ github.actor }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+    - name: Store jar file name as environment variable
+      shell: bash
+      run: |-
+        jar_file=$(ls target/*.jar | grep -v '/original-')
+        echo "ARTIFACT_FILE=$(basename "$jar_file")" >> "$GITHUB_ENV"
