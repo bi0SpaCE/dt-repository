@@ -1,0 +1,15 @@
+FROM eclipse-temurin:21-jre
+
+ARG ARTIFACT_FILE
+COPY ./target/${ARTIFACT_FILE} /app/dt-repository.jar
+
+RUN groupadd --system --gid 1001 faaast \
+    && useradd --system --uid 1001 --gid 1001 --no-create-home faaast \
+    && mkdir /app/resources /app/logs /app/PKI /app/USERS_PKI \
+    && chown -R faaast:faaast /app \
+    && chgrp -R 0 /app \
+    && chmod -R g=u /app
+
+USER faaast
+WORKDIR /app
+ENTRYPOINT ["java", "-jar", "dt-repository.jar"]

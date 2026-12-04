@@ -1,0 +1,56 @@
+{
+    "core": {
+        "requestHandlerThreadPoolSize": 2
+    },
+    "endpoints": [
+        {
+            "@class": "de.fraunhofer.iosb.ilt.faaast.service.endpoint.http.HttpEndpoint"
+        }
+    ],
+    "persistence": {
+        "@class": "de.fraunhofer.iosb.ilt.faaast.service.persistence.memory.PersistenceInMemory"
+    },
+    "fileStorage": {
+        "@class": "de.fraunhofer.iosb.ilt.faaast.service.filestorage.memory.FileStorageInMemory"
+    },
+    "messageBus": {
+        "@class": "de.fraunhofer.iosb.ilt.faaast.service.messagebus.internal.MessageBusInternal"
+    },
+    "submodelTemplateProcessors": [
+        {
+            "@class": "eu.bi0space.dpp.creator.BatchSubmodelTemplateProcessor",
+            "dataCollectionConfig": {
+                "restEndpoint": "http://host.docker.internal:5002",
+                "mqttEndpoint": "tcp://host.docker.internal:1883"
+            },
+            "digitalTaggingConfig": {
+                "endpoint": "http://host.docker.internal:5003"
+            },
+            "materialFlowConfig": {
+                "endpoint": "http://host.docker.internal:5001"
+            },
+            "scesConfig": {
+                "endpoint": "http://host.docker.internal:5004"
+            },
+            "dppRepositoryConfig": {
+                "url": "http://host.docker.internal:1234"
+            }
+        },
+        {
+            "@class": "eu.bi0space.batch.creator.ProcessSubmodelTemplateProcessor",
+            "dataCollectionConfig": {
+                "restEndpoint": "http://host.docker.internal:5002",
+                "mqttEndpoint": "tcp://host.docker.internal:1883"
+            },
+            "digitalTaggingConfig": {
+                "endpoint": "http://host.docker.internal:5003"
+            },
+            "materialFlowConfig": {
+                "endpoint": "http://host.docker.internal:5001"
+            },
+            "scesConfig": {
+                "endpoint": "http://host.docker.internal:5004"
+            }
+        }
+    ]
+}
