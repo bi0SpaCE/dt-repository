@@ -16,8 +16,10 @@ Instead of building it yourself, the docker image can simply be downloaded:
 
 ```sh
 docker pull ghcr.io/bi0space/dt-repository:latest
-docker run -p 443:443 -v ./config.json:/app/config.json ghcr.io/bi0space/dt-repository:latest
+docker run -p 443:443 ghcr.io/bi0space/dt-repository:latest
 ```
+
+To configure the repository, pass environment variables as seen in `.env.example`.
 
 ### DIY:
 
@@ -26,7 +28,8 @@ Requirements:
 - Maven >= 3.9.9 (tested with maven 3.9.9)
 - A GitHub personal access token (PAT, explained below)
 
-> **Note:** The `eu.bi0space` dependencies are downloaded from GitHub Packages, which does not allow anonymous access. You therefore need a personal access token with the `read:packages` scope ([creating a personal access token](https://docs.github.com/en/packages/working-with-a-maven-repository-in-github-packages#authenticating-to-github-packages)) and the following server entry in your `~/.m2/settings.xml`, where the `id` must match the repository id `github` in the `pom.xml`:
+
+> [!NOTE]  The `eu.bi0space` dependencies are downloaded from GitHub Packages, which does not allow anonymous access. You therefore need a personal access token with the `read:packages` scope ([creating a personal access token](https://docs.github.com/en/packages/working-with-a-maven-repository-in-github-packages#authenticating-to-github-packages)) and the following server entry in your `~/.m2/settings.xml`, where the `id` must match the repository id `github` in the `pom.xml`:
 
 ```xml
 <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
@@ -42,10 +45,15 @@ Requirements:
 
 Build and run the docker image:
 
+> [!NOTE]  
+> Here, you can configure the repository with the config.json file. See [the official docs](https://faaast-service.readthedocs.io/en/latest/basics/configuration.html).
+
+
 ```sh
+# Build jar file
 mvn package
 
-# Replace the ARTIFACT_FILE name with the actual file name inside the target directory (not the one starting with "original-"):
+# Replace ARTIFACT_FILE arg with the actual file name inside the target directory (not the one starting with "original-"):
 docker build -t dt-repository:latest . --build-arg ARTIFACT_FILE=dt-repository-0.5.0-SNAPSHOT.jar
-docker run -p 443:443 -v ./config.json:/app/config.json dt-repository:latest
+docker run -p 443:443 dt-repository:latest
 ```
