@@ -12,11 +12,11 @@ runs:
     - uses: actions/setup-java@v6
       with:
         distribution: temurin
-        java-version: '21'
+        java-version: "21"
         cache: maven
         server-id: github
-        server-username: GITHUB_ACTOR
-        server-password: GITHUB_TOKEN
+        server-username-env-var: GITHUB_ACTOR
+        server-password-env-var: GITHUB_TOKEN
     - name: Build
       run: mvn -B -ntp package
       shell: bash
