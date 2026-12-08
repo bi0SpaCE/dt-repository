@@ -1,6 +1,6 @@
 # Digital Twin Repository
 
-Digital Product Passport (DPP) Repository - a component of the [bi0SpaCE](https://bi0space.com) system.
+Digital Twin (DT) Repository - a component of the [bi0SpaCE](https://bi0space.com) system.
 
 Additionally to being a digital twin (DT) repository, this component also allows to instantiate batch DTs when a process DT is hosted and the CreateBatchDT operation is invoked, with the same functionality also for batch and product DPPs, if the instantiated batch DT contains the operations CreateBatchDPP and CreateProductDPP.
 
@@ -9,6 +9,9 @@ Templates for process and batch DTs are available in `docs/templates`.
 ## Usage
 
 Requirements: `docker`.
+
+> [!NOTE]
+> Pulling docker images from the GitHub container registry (`ghcr.io`) requires a GitHub token with the `read:packages` attribute: [create one](https://github.com/settings/tokens)
 
 ### Pre-built (recommended):
 

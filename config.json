@@ -1,10 +1,47 @@
 {
-    "submodelTemplateProcessors": [
-        {
-            "@class": "eu.bi0space.dpp.creator.BatchSubmodelTemplateProcessor"
-        },
-        {
-            "@class": "eu.bi0space.batch.creator.ProcessSubmodelTemplateProcessor"
-        }
-    ]
+  "submodelTemplateProcessors": [
+    {
+      "@class": "eu.bi0space.dpp.creator.BatchSubmodelTemplateProcessor",
+      "dataCollectionConfig": {
+        "restEndpoint": "https://placeholder.invalid",
+        "mqttEndpoint": "tcp://placeholder.invalid:1883",
+        "mqttUsername": "",
+        "mqttPassword": "",
+        "company": ""
+      },
+      "digitalTaggingConfig": {
+        "endpoint": "http://placeholder.invalid:5003"
+      },
+      "materialFlowConfig": {
+        "endpoint": "http://placeholder.invalid:5001"
+      },
+      "scesConfig": {
+        "endpoint": "http://placeholder.invalid:5004"
+      },
+      "dppRepositoryConfig": {
+        "url": "http://placeholder.invalid:1234"
+      },
+      "preferredLanguage": "en"
+    },
+    {
+      "@class": "eu.bi0space.batch.creator.ProcessSubmodelTemplateProcessor",
+      "dataCollectionConfig": {
+        "restEndpoint": "https://placeholder.invalid",
+        "mqttEndpoint": "tcp://placeholder.invalid:1883",
+        "mqttUsername": "",
+        "mqttPassword": "",
+        "company": ""
+      },
+      "digitalTaggingConfig": {
+        "endpoint": "http://placeholder.invalid:5003"
+      },
+      "materialFlowConfig": {
+        "endpoint": "http://placeholder.invalid:5001"
+      },
+      "scesConfig": {
+        "endpoint": "http://placeholder.invalid:5004"
+      },
+      "preferredLanguage": "en"
+    }
+  ]
 }
