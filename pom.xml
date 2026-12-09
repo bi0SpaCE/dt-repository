@@ -12,7 +12,7 @@
     <inceptionYear>2026</inceptionYear>
     <organization>
         <name>Fraunhofer IOSB</name>
-        <url>http://iosb.fraunhofer.de</url>
+        <url>https://iosb.fraunhofer.de</url>
     </organization>
     <developers>
         <developer>
@@ -24,7 +24,7 @@
     </developers>
     <properties>
         <bi0SpaCE.version>0.5.0-SNAPSHOT</bi0SpaCE.version>
-        <faaast-service.version>1.4.0-SNAPSHOT</faaast-service.version>
+        <faaast-service.version>2.0.0</faaast-service.version>
         <maven.plugin.shade.version>3.6.2</maven.plugin.shade.version>
     </properties>
     <dependencies>
